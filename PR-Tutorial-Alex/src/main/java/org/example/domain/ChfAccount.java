@@ -1,4 +1,6 @@
-package main.java.org.example.domain;
+package org.example.domain;
+
+import org.example.domain.Amount;
 
 public class ChfAccount {
 
@@ -9,8 +11,15 @@ public class ChfAccount {
         this.balance = 0.0;
     }
 
-    public Double getBalance() {
-        return this.balance;
+    public void deposit(Amount amount) {
+        if (amount.currency() != Currency.CHF) {throw new RuntimeException();}
+
+        this.balance += amount.amount();
+
+    }
+
+    public Amount getBalance() {
+        return Amount.of(this.balance, Currency.CHF);
     }
 
     public String toString() {

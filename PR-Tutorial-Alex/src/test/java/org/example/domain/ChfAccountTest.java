@@ -1,17 +1,34 @@
 package org.example.domain;
-import main.java.org.example.domain.ChfAccount;
+
+import org.example.domain.Amount;
+import org.example.domain.ChfAccount;
+import org.example.domain.Currency;
 import org.junit.jupiter.api.Test;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class ChfAccountTest {
 
     @Test
-    void simpleTest() {
-        ChfAccount alexAccount = new ChfAccount("Alex");
+    void depositTest() {
+        ChfAccount aliceAccount = new ChfAccount("Alex");
+        Amount oneHundredCHF = Amount.of(100, Currency.CHF);
 
-        Double actualBalance = alexAccount.getBalance();
+        aliceAccount.deposit(oneHundredCHF);
+        Amount actualBalance = aliceAccount.getBalance();
 
-        assertEquals(0.0, actualBalance);
+        assertEquals(actualBalance, oneHundredCHF);
+
+    }
+
+    @Test
+    void currencyMismatchTest() {
+        ChfAccount aliceAccount = new ChfAccount("Alex");
+        Amount oneHundredUSD = Amount.of(100, Currency.USD);
+
+        assertThrows(Exception.class, () -> {
+            aliceAccount.deposit(oneHundredUSD);});
 
     }
 
