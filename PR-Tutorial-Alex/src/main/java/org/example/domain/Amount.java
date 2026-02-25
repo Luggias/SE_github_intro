@@ -14,9 +14,7 @@ public record Amount(long amountInCents, Currency currency) {
         return new Amount(amountInCents, currency);
     }
 
-    public double amount() {
-        return amountInCents / 100d;
-    }
+    public long amount() {return amountInCents; }
 
     @Override
     public String toString() {
